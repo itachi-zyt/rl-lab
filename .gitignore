@@ -1,0 +1,30 @@
+# dependencies / virtualenvs
+.venv/
+venv/
+node_modules/
+
+# python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# build / runtime artifacts
+*.exe
+*.o
+*.out
+*.log
+*.tmp
+results/
+
+# models / large data (downloaded at runtime, never committed)
+models/
+*.safetensors
+*.gguf
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/

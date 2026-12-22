@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RL 游戏实验室 · RL Game Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="brand-text">
+        <h1>RL 游戏实验室</h1>
+        <p>RL Lab · 从老虎机到贪吃蛇的强化学习可视化练习</p>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" id="modeTabs" aria-label="章节">
+      <button data-mode="bandit" class="active" title="多臂老虎机：ε-greedy / UCB">01 老虎机</button>
+      <button data-mode="value_iter" title="价值迭代：寻宝迷宫">02 价值迭代</button>
+      <button data-mode="q_update" title="Q-learning 表格更新">03 Q-learning</button>
+      <button data-mode="sarsa" title="SARSA 与悬崖行走">04 SARSA</button>
+      <button data-mode="mc_td" title="蒙特卡洛 / TD(0) 预测">05 MC/TD</button>
+      <button data-mode="reinforce" title="REINFORCE 策略梯度">06 REINFORCE</button>
+      <button data-mode="gae" title="Actor-Critic 优势估计 GAE">07 GAE</button>
+      <button data-mode="ppo" title="PPO 裁剪目标">08 PPO</button>
+      <button data-mode="snake" title="完整项目：贪吃蛇智能体">09 贪吃蛇</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="star-meter" title="当前章节最佳星数"><span id="starTotal">0</span><small>★</small></div>
+      <select id="levelSelect" aria-label="关卡"></select>
+      <button id="runBtn" class="btn primary">运行 <kbd>Ctrl ↵</kbd></button>
+      <button id="submitBtn" class="btn">提交 <kbd>Ctrl ⇧ ↵</kbd></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel problem-panel">
+      <div class="panel-title">
+        <span>题目</span>
+        <span id="levelPill" class="pill">--</span>
+      </div>
+      <div id="problemBody" class="problem-body"></div>
+    </section>
+
+    <section class="stage-panel">
+      <div class="stage-head">
+        <div class="stage-title">
+          <strong id="stageTitle">可视化</strong>
+          <span id="stageSub" class="muted"></span>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="mapCanvas" aria-label="强化学习过程可视化"></canvas>
+      </div>
+      <div class="stage-controls">
+        <button id="playBtn" class="btn small">暂停</button>
+        <button id="stepBtn" class="btn small">单步</button>
+        <button id="resetBtn" class="btn small">重置</button>
+        <label class="speed">速度 <input id="speed" type="range" min="2" max="30" value="10" /></label>
+        <span id="tickLabel" class="tick">step 0</span>
+      </div>
+      <div class="metrics" id="metrics"></div>
+    </section>
+
+    <section class="panel editor-panel">
+      <div class="panel-title">
+        <span>代码 <small class="muted">Python</small></span>
+        <span class="code-actions">
+          <button id="exampleBtn" class="btn tiny">载入示例</button>
+          <button id="resetCodeBtn" class="btn tiny">还原模板</button>
+        </span>
+      </div>
+      <div class="editor-wrap">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="代码编辑器"></textarea>
+      </div>
+      <div class="panel-title">
+        <span>输出 / 测试</span>
+        <span id="runState" class="muted"></span>
+      </div>
+      <div class="console" id="console" aria-live="polite"></div>
+      <div class="results" id="results"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
